@@ -1,0 +1,5 @@
+.build/
+*.app
+debug-dom.json
+.DS_Store
+Resources/icon-src/*.png
