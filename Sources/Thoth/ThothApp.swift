@@ -38,6 +38,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         let center = UNUserNotificationCenter.current()
         center.delegate = self
         center.requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
+        // `open Thoth.app --args --enable-open-at-login` turns on Open at Login without clicking the menu.
+        if CommandLine.arguments.contains("--enable-open-at-login") {
+            do { try SMAppService.mainApp.register() } catch { NSLog("Thoth: Open at Login failed: \(error)") }
+            NSLog("Thoth: Open at Login status = \(SMAppService.mainApp.status.rawValue)")
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
